@@ -17,15 +17,15 @@ const categories = {
     border: "border-orange-500/20",
     text: "text-orange-300",
   },
-  devops: {
-    label: "DevOps",
+  outils_devops: {
+    label: "Outils & DevOps",
     color: "from-pink-500 to-rose-500",
     bg: "bg-pink-500/10",
     border: "border-pink-500/20",
     text: "text-pink-300",
   },
-  outils: {
-    label: "Outils",
+  langages: {
+    label: "Langages",
     color: "from-red-500 to-orange-500",
     bg: "bg-red-500/10",
     border: "border-red-500/20",
@@ -33,14 +33,31 @@ const categories = {
   },
 };
 
+const categoryAliases = {
+  outils: "outils_devops",
+  devops: "outils_devops",
+};
+
+const categoryOrder = ["frontend", "backend", "outils_devops", "langages"];
+
 export default function Skills() {
   const { data: skills, loading } = useFetch(api.getSkills);
 
-  const grouped = skills.reduce((acc, skill) => {
-    if (!acc[skill.category]) acc[skill.category] = [];
-    acc[skill.category].push(skill);
+  const grouped = (skills || []).reduce((acc, skill) => {
+    const normalizedCat = categoryAliases[skill.category] || skill.category;
+    if (!acc[normalizedCat]) acc[normalizedCat] = [];
+    acc[normalizedCat].push(skill);
     return acc;
   }, {});
+
+  const orderedEntries = Object.entries(grouped).sort(([a], [b]) => {
+    const ia = categoryOrder.indexOf(a);
+    const ib = categoryOrder.indexOf(b);
+    if (ia === -1 && ib === -1) return a.localeCompare(b);
+    if (ia === -1) return 1;
+    if (ib === -1) return -1;
+    return ia - ib;
+  });
 
   return (
     <section id="competences" className="py-24 px-6 max-w-5xl mx-auto">
@@ -67,8 +84,8 @@ export default function Skills() {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {Object.entries(grouped).map(([cat, catSkills], gi) => {
-            const c = categories[cat] || categories.outils;
+          {orderedEntries.map(([cat, catSkills], gi) => {
+            const c = categories[cat] || categories.outils_devops;
             return (
               <motion.div
                 key={cat}

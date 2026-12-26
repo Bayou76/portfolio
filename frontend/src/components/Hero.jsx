@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 
-const techs = ['React', 'JavaScript', 'Laravel', 'PHP', 'MySQL', 'Docker', 'Git', 'Figma']
+const techs = ['JavaScript', 'React', 'SQL', 'MySQL', 'Docker', 'Git', 'Figma']
 
 export default function Hero() {
   const ref = useRef(null)
@@ -33,7 +33,17 @@ export default function Hero() {
 
       <motion.div style={{ opacity }} className="relative z-10 text-center px-6 max-w-4xl mx-auto pt-20">
 
-        {/* Titre avec effet lettre par lettre */}
+        {/* Badge stage */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="inline-flex items-center px-4 py-1.5 mb-6 rounded-full bg-white/5 border border-white/15 text-xs sm:text-sm text-rose-200"
+        >
+          Stage CDA · 29/03 – 21/05/2027
+        </motion.div>
+
+        {/* Titre */}
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -56,8 +66,8 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-2xl md:text-3xl text-gray-300 font-light mb-6"
         >
-          Développeuse Web{' '}
-          <span className="bg-gradient-to-r from-rose-400 to-orange-400 bg-clip-text text-transparent font-semibold">Full Stack</span>
+          Étudiante CDA{' '}
+          <span className="bg-gradient-to-r from-rose-400 to-orange-400 bg-clip-text text-transparent font-semibold">ENI Caen</span>
         </motion.p>
 
         <motion.p
@@ -66,7 +76,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="text-gray-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          Passionnée par React et le développement web, je construis des interfaces modernes et des APIs robustes. En Bachelor CDA au CESI de Caen.
+          Bases solides en JS et SQL, en route vers Java / Spring.
         </motion.p>
 
         {/* Boutons avec hover animé */}
@@ -79,7 +89,7 @@ export default function Hero() {
           {[
             { href: '#projets', label: 'Voir mes projets', primary: true },
             { href: '#contact', label: 'Me contacter', primary: false },
-          ].map((btn, i) => (
+          ].map((btn) => (
             <motion.a key={btn.href} href={btn.href}
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.97 }}

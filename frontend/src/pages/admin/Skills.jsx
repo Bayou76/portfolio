@@ -25,6 +25,7 @@ export default function AdminSkills() {
     setEditing(null);
     setModal(true);
   };
+
   const openEdit = (s) => {
     setForm(s);
     setEditing(s.id);
@@ -145,10 +146,18 @@ export default function AdminSkills() {
               onChange={(e) => setForm({ ...form, category: e.target.value })}
               className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-rose-500"
             >
-              <option value="frontend">Front-end</option>
-              <option value="backend">Back-end</option>
-              <option value="devops">DevOps</option>
-              <option value="outils">Outils</option>
+              <option value="frontend" className="bg-[#111] text-white">
+                Front-end
+              </option>
+              <option value="backend" className="bg-[#111] text-white">
+                Back-end
+              </option>
+              <option value="outils_devops" className="bg-[#111] text-white">
+                Outils &amp; DevOps
+              </option>
+              <option value="langages" className="bg-[#111] text-white">
+                Langages
+              </option>
             </select>
             <div>
               <label className="text-sm text-gray-400 mb-2 block">

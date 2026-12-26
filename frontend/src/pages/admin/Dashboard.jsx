@@ -1,29 +1,66 @@
 import { useEffect, useState } from 'react'
-import { api } from '../../services/api'
+import { api, BASE_URL } from '../../services/api'
 import { useNavigate } from 'react-router-dom'
+
+const toArray = (res) => (Array.isArray(res) ? res : Array.isArray(res?.data) ? res.data : [])
 
 export default function Dashboard() {
   const navigate = useNavigate()
-  const [counts, setCounts] = useState({ projects: 0, experiences: 0, skills: 0, formations: 0, messages: 0 })
+  const [counts, setCounts] = useState({
+    projects: 0,
+    experiences: 0,
+    skills: 0,
+    formations: 0,
+    messages: 0,
+  })
 
   useEffect(() => {
+    let active = true
+    const token = localStorage.getItem('admin_token')
+
+    const fetchMessages = async () => {
+      try {
+        const r = await fetch(`${BASE_URL}/api/messages`, {
+          headers: {
+            Accept: 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+        })
+        if (!r.ok) return []
+        return await r.json()
+      } catch {
+        return []
+      }
+    }
+
+    const safeCall = async (fn) => {
+      try {
+        return await fn()
+      } catch {
+        return []
+      }
+    }
+
     Promise.all([
-      api.getProjects(),
-      api.getExperiences(),
-      api.getSkills(),
-      api.getFormations(),
-      fetch('/api/messages', {
-        headers: { Authorization: `Bearer ${localStorage.getItem('admin_token')}` }
-      }).then(r => r.json()),
+      safeCall(api.getProjects),
+      safeCall(api.getExperiences),
+      safeCall(api.getSkills),
+      safeCall(api.getFormations),
+      fetchMessages(),
     ]).then(([projects, experiences, skills, formations, messages]) => {
+      if (!active) return
       setCounts({
-        projects: projects.length,
-        experiences: experiences.length,
-        skills: skills.length,
-        formations: formations.length,
-        messages: messages.length,
+        projects: toArray(projects).length,
+        experiences: toArray(experiences).length,
+        skills: toArray(skills).length,
+        formations: toArray(formations).length,
+        messages: toArray(messages).length,
       })
     })
+
+    return () => {
+      active = false
+    }
   }, [])
 
   const stats = [
@@ -81,7 +118,7 @@ export default function Dashboard() {
             <h3 className="font-semibold text-white mb-1">🌐 Portfolio en ligne</h3>
             <p className="text-sm text-gray-400">Voir le rendu public de ton portfolio</p>
           </div>
-          <a href="/" target="_blank"
+          <a href="/" target="_blank" rel="noreferrer"
             className="px-6 py-2.5 bg-gradient-to-r from-rose-500 to-orange-500 rounded-xl text-sm font-semibold hover:opacity-90 transition-all">
             Voir →
           </a>

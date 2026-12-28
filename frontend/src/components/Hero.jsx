@@ -101,7 +101,7 @@ export default function Hero() {
               {btn.label}
             </motion.a>
           ))}
-          <motion.a href="/CV_Baya_Sebia.pdf" download="CV Baya Sebia - Développeuse Full-Stack CDA "
+          <motion.a href="/CV_Baya_Sebia.pdf" download="CV_Baya_Sebia_ Développeuse Full_Stack.pdf"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.97 }}
             className="px-8 py-3.5 bg-white/10 border border-white/20 rounded-full font-semibold hover:bg-white/20 transition-all"
